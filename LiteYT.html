@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LiteYT</title><style>body{background:#111;color:#fff;font-family:sans-serif;margin:0;padding:12px}h1{font-size:20px}input{width:100%;padding:12px;font-size:16px;box-sizing:border-box;margin:8px 0}button{padding:12px 16px;font-size:16px;margin:4px 4px 4px 0;border:0;border-radius:8px;background:#c00;color:#fff}button.g{background:#333}iframe{width:100%;height:220px;border:0;background:#000}#url{word-break:break-all;background:#222;padding:10px}</style></head><body>
+<h1>▶ LiteYT 輕量版</h1>
+<input id="q" placeholder="輸入關鍵字搜尋，或貼上 YouTube 網址 / 影片ID">
+<button onclick="search()">搜尋</button><button class="g" onclick="loadInput()">貼上連結播放</button>
+<div id="player"></div>
+<div id="url">尚未播放影片</div>
+<button onclick="copyLink()">複製連結</button><button class="g" onclick="shareLink()">分享</button>
+<button class="g" onclick="location.href='https://m.youtube.com'">回 YouTube 首頁</button>
+<p style="color:#aaa;font-size:14px">用法：搜尋會開啟 m.youtube.com 搜尋結果。貼上 https://www.youtube.com/watch?v=xxxx 後按「貼上連結播放」即可用內嵌播放器播放。</p>
+<script>
+function getId(s){if(!s)return '';var m=s.match(/[?&]v=([A-Za-z0-9_-]{11})/);if(m)return m[1];m=s.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);if(m)return m[1];m=s.match(/shorts\/([A-Za-z0-9_-]{11})/);if(m)return m[1];if(/^[A-Za-z0-9_-]{11}$/.test(s.trim()))return s.trim();return '';}
+var currentId='';
+function loadInput(){var v=document.getElementById('q').value;var id=getId(v);if(!id){alert('找不到影片ID，請貼完整 YouTube 連結');return;}currentId=id;document.getElementById('player').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1" allowfullscreen></iframe>';document.getElementById('url').textContent='https://www.youtube.com/watch?v='+id;}
+function search(){var v=document.getElementById('q').value;if(!v)return;if(getId(v)){loadInput();return;}location.href='https://m.youtube.com/results?search_query='+encodeURIComponent(v);}
+function link(){return currentId?'https://www.youtube.com/watch?v='+currentId:'';}
+function copyLink(){var l=link();if(!l){alert('先播放一部影片');return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(function(){alert('已複製：'+l)});}else{var t=document.createElement('textarea');t.value=l;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);alert('已複製：'+l);}}
+function shareLink(){var l=link();if(!l){alert('先播放一部影片');return;}if(navigator.share){navigator.share({text:l})}else{copyLink();}}
+</script></body></html>
